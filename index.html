@@ -1,0 +1,1367 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trắc Nghiệm PTTKHT</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d1117;
+    --bg2: #161b22;
+    --bg3: #1f2937;
+    --border: #30363d;
+    --text: #e6edf3;
+    --text2: #8b949e;
+    --accent: #58a6ff;
+    --accent2: #f78166;
+    --green: #3fb950;
+    --red: #f85149;
+    --yellow: #d29922;
+    --purple: #bc8cff;
+    --radius: 12px;
+    --shadow: 0 8px 32px rgba(0,0,0,0.4);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Be Vietnam Pro', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    line-height: 1.6;
+  }
+  /* ── HEADER ── */
+  .header {
+    background: linear-gradient(135deg, #0d1117 0%, #161b22 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 20px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(12px);
+  }
+  .header-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    color: var(--accent);
+    letter-spacing: 0.5px;
+  }
+  .header-sub { font-size: 12px; color: var(--text2); margin-top: 2px; }
+  .header-stats {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+  }
+  .stat-chip {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 6px 14px;
+    font-size: 12px;
+    color: var(--text2);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .stat-chip span { color: var(--text); font-weight: 600; }
+
+  /* ── MAIN LAYOUT ── */
+  .container { max-width: 900px; margin: 0 auto; padding: 24px 16px 80px; }
+
+  /* ── MENU SCREEN ── */
+  #screen-menu { display: block; }
+  #screen-quiz { display: none; }
+  #screen-result { display: none; }
+
+  .hero {
+    text-align: center;
+    padding: 48px 0 40px;
+  }
+  .hero-badge {
+    display: inline-block;
+    background: linear-gradient(90deg, var(--accent), var(--purple));
+    border-radius: 20px;
+    padding: 4px 16px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #fff;
+    margin-bottom: 16px;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 5vw, 44px);
+    line-height: 1.2;
+    margin-bottom: 12px;
+    background: linear-gradient(135deg, var(--text) 0%, var(--text2) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .hero p { color: var(--text2); font-size: 15px; max-width: 480px; margin: 0 auto; }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin: 32px 0;
+  }
+  .stats-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    text-align: center;
+    transition: border-color 0.2s;
+  }
+  .stats-card:hover { border-color: var(--accent); }
+  .stats-card .num {
+    font-size: 32px;
+    font-weight: 800;
+    color: var(--accent);
+    display: block;
+  }
+  .stats-card .lbl { font-size: 12px; color: var(--text2); margin-top: 4px; }
+
+  /* Sections grid */
+  .sections-title {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--text2);
+    margin-bottom: 14px;
+  }
+  .sections-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 10px;
+    margin-bottom: 28px;
+  }
+  .section-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .section-card:hover {
+    border-color: var(--accent);
+    background: rgba(88,166,255,0.05);
+    transform: translateY(-1px);
+  }
+  .section-card.selected {
+    border-color: var(--accent);
+    background: rgba(88,166,255,0.1);
+  }
+  .section-card .sec-name { font-size: 13px; font-weight: 500; flex: 1; }
+  .section-card .sec-count {
+    background: var(--bg3);
+    border-radius: 10px;
+    padding: 2px 8px;
+    font-size: 11px;
+    color: var(--text2);
+    white-space: nowrap;
+  }
+  .section-card .sec-check {
+    width: 20px; height: 20px;
+    border: 2px solid var(--border);
+    border-radius: 5px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    transition: all 0.2s;
+  }
+  .section-card.selected .sec-check {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+    font-size: 12px;
+  }
+
+  .mode-row {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 28px;
+    flex-wrap: wrap;
+  }
+  .mode-btn {
+    flex: 1;
+    min-width: 140px;
+    background: var(--bg2);
+    border: 2px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    cursor: pointer;
+    color: var(--text);
+    font-family: 'Be Vietnam Pro', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    transition: all 0.2s;
+    text-align: center;
+  }
+  .mode-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .mode-btn.active { border-color: var(--accent); background: rgba(88,166,255,0.1); color: var(--accent); }
+  .mode-btn .mode-icon { font-size: 22px; display: block; margin-bottom: 6px; }
+  .mode-btn .mode-lbl { font-size: 11px; color: var(--text2); margin-top: 2px; }
+
+  .start-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    margin-top: 8px;
+  }
+  .select-all-btn {
+    background: none;
+    border: 1px dashed var(--border);
+    border-radius: 20px;
+    padding: 6px 16px;
+    color: var(--text2);
+    font-family: 'Be Vietnam Pro', sans-serif;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .select-all-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .btn-start {
+    background: linear-gradient(135deg, var(--accent), var(--purple));
+    border: none;
+    border-radius: 30px;
+    padding: 16px 48px;
+    font-family: 'Be Vietnam Pro', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: #fff;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: 0 4px 20px rgba(88,166,255,0.3);
+  }
+  .btn-start:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(88,166,255,0.4); }
+  .btn-start:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+  .start-hint { font-size: 12px; color: var(--text2); }
+
+  /* ── QUIZ SCREEN ── */
+  .quiz-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .quiz-progress-wrap { flex: 1; min-width: 200px; }
+  .quiz-progress-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--text2);
+    margin-bottom: 6px;
+  }
+  .progress-bar {
+    height: 4px;
+    background: var(--bg3);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--purple));
+    border-radius: 4px;
+    transition: width 0.4s ease;
+  }
+  .quiz-nav-btns { display: flex; gap: 8px; }
+  .btn-nav {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 16px;
+    color: var(--text2);
+    font-family: 'Be Vietnam Pro', sans-serif;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn-nav:hover { border-color: var(--accent); color: var(--accent); }
+  .btn-end-quiz {
+    background: none;
+    border: 1px solid var(--red);
+    border-radius: 8px;
+    padding: 8px 16px;
+    color: var(--red);
+    font-family: 'Be Vietnam Pro', sans-serif;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn-end-quiz:hover { background: rgba(248,81,73,0.1); }
+
+  .question-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px;
+    margin-bottom: 16px;
+    transition: all 0.3s;
+  }
+  .question-card.answered { border-color: rgba(88,166,255,0.3); }
+  .q-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+  }
+  .q-num {
+    background: linear-gradient(135deg, var(--accent), var(--purple));
+    color: #fff;
+    border-radius: 8px;
+    padding: 4px 12px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .q-section {
+    font-size: 11px;
+    color: var(--text2);
+    background: var(--bg3);
+    border-radius: 20px;
+    padding: 3px 10px;
+  }
+  .q-type-badge {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 20px;
+  }
+  .q-type-badge.single { background: rgba(63,185,80,0.15); color: var(--green); }
+  .q-type-badge.multi { background: rgba(188,140,255,0.15); color: var(--purple); }
+  .q-text {
+    font-size: 16px;
+    line-height: 1.7;
+    font-weight: 500;
+    margin-bottom: 22px;
+    color: var(--text);
+  }
+
+  .options-list { display: flex; flex-direction: column; gap: 10px; }
+  .option-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    background: var(--bg3);
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    cursor: pointer;
+    transition: all 0.2s;
+    user-select: none;
+  }
+  .option-item:hover:not(.locked) {
+    border-color: var(--accent);
+    background: rgba(88,166,255,0.05);
+  }
+  .option-item.selected:not(.locked) {
+    border-color: var(--accent);
+    background: rgba(88,166,255,0.1);
+  }
+  .option-item.correct {
+    border-color: var(--green) !important;
+    background: rgba(63,185,80,0.1) !important;
+  }
+  .option-item.wrong {
+    border-color: var(--red) !important;
+    background: rgba(248,81,73,0.08) !important;
+  }
+  .option-item.missed {
+    border-color: var(--yellow) !important;
+    background: rgba(210,153,34,0.08) !important;
+  }
+  .opt-box {
+    width: 28px; height: 28px;
+    border: 2px solid var(--border);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+    flex-shrink: 0;
+    transition: all 0.2s;
+    color: var(--text2);
+  }
+  .option-item.multi-type .opt-box { border-radius: 6px; }
+  .option-item.selected:not(.locked) .opt-box,
+  .option-item.correct .opt-box {
+    background: var(--green); border-color: var(--green); color: #fff;
+  }
+  .option-item.wrong .opt-box { background: var(--red); border-color: var(--red); color: #fff; }
+  .option-item.missed .opt-box { background: var(--yellow); border-color: var(--yellow); color: #fff; }
+  .opt-text { font-size: 14px; line-height: 1.6; padding-top: 3px; }
+
+  .answer-feedback {
+    margin-top: 16px;
+    padding: 14px 16px;
+    border-radius: 10px;
+    font-size: 13px;
+    line-height: 1.5;
+    display: none;
+  }
+  .answer-feedback.correct-fb {
+    background: rgba(63,185,80,0.1);
+    border: 1px solid rgba(63,185,80,0.3);
+    color: #7ee787;
+    display: block;
+  }
+  .answer-feedback.wrong-fb {
+    background: rgba(248,81,73,0.1);
+    border: 1px solid rgba(248,81,73,0.3);
+    color: #ff9492;
+    display: block;
+  }
+
+  .quiz-action-bar {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    margin-top: 8px;
+  }
+  .btn-check, .btn-next {
+    border: none;
+    border-radius: 30px;
+    padding: 14px 36px;
+    font-family: 'Be Vietnam Pro', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn-check {
+    background: linear-gradient(135deg, var(--accent), var(--purple));
+    color: #fff;
+    box-shadow: 0 4px 16px rgba(88,166,255,0.3);
+  }
+  .btn-check:hover { transform: translateY(-1px); }
+  .btn-check:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+  .btn-next {
+    background: var(--bg2);
+    border: 2px solid var(--accent);
+    color: var(--accent);
+  }
+  .btn-next:hover { background: rgba(88,166,255,0.1); }
+
+  /* Dot nav */
+  .dot-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 20px;
+    justify-content: center;
+  }
+  .dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .dot.active { background: var(--accent); border-color: var(--accent); transform: scale(1.3); }
+  .dot.answered-c { background: var(--green); border-color: var(--green); }
+  .dot.answered-w { background: var(--red); border-color: var(--red); }
+  .dot.skipped { background: var(--yellow); border-color: var(--yellow); }
+
+  /* ── RESULT SCREEN ── */
+  .result-hero {
+    text-align: center;
+    padding: 48px 0 36px;
+  }
+  .result-score-ring {
+    width: 160px; height: 160px;
+    border-radius: 50%;
+    margin: 0 auto 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: conic-gradient(var(--green) var(--pct), var(--bg3) 0);
+    box-shadow: 0 0 0 8px var(--bg2), 0 0 0 10px var(--border);
+    position: relative;
+  }
+  .result-score-inner {
+    width: 128px; height: 128px;
+    border-radius: 50%;
+    background: var(--bg);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+  }
+  .score-pct { font-size: 36px; font-weight: 800; color: var(--text); }
+  .score-lbl { font-size: 11px; color: var(--text2); }
+  .result-grade {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    margin-bottom: 8px;
+  }
+  .result-msg { color: var(--text2); font-size: 14px; }
+
+  .result-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin: 28px 0;
+  }
+  .result-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    text-align: center;
+  }
+  .result-card .rnum { font-size: 28px; font-weight: 800; }
+  .result-card .rlbl { font-size: 11px; color: var(--text2); margin-top: 4px; }
+  .result-card.green .rnum { color: var(--green); }
+  .result-card.red .rnum { color: var(--red); }
+  .result-card.yellow .rnum { color: var(--yellow); }
+  .result-card.blue .rnum { color: var(--accent); }
+
+  .result-actions { display: flex; gap: 12px; justify-content: center; margin-bottom: 32px; flex-wrap: wrap; }
+  .btn-retry {
+    background: linear-gradient(135deg, var(--accent), var(--purple));
+    border: none;
+    border-radius: 30px;
+    padding: 14px 36px;
+    font-family: 'Be Vietnam Pro', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: #fff;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: 0 4px 16px rgba(88,166,255,0.3);
+  }
+  .btn-retry:hover { transform: translateY(-2px); }
+  .btn-back-menu {
+    background: var(--bg2);
+    border: 2px solid var(--border);
+    border-radius: 30px;
+    padding: 14px 36px;
+    font-family: 'Be Vietnam Pro', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn-back-menu:hover { border-color: var(--text2); }
+
+  .review-list { display: flex; flex-direction: column; gap: 12px; }
+  .review-item {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  .review-header {
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .review-header:hover { background: var(--bg3); }
+  .review-status-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .status-correct { background: var(--green); }
+  .status-wrong { background: var(--red); }
+  .status-skip { background: var(--yellow); }
+  .review-q-text { font-size: 13px; flex: 1; }
+  .review-expand { color: var(--text2); font-size: 12px; }
+  .review-body {
+    padding: 12px 16px 16px;
+    border-top: 1px solid var(--border);
+    display: none;
+    font-size: 13px;
+  }
+  .review-body.open { display: block; }
+  .review-answer {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .ra-icon { flex-shrink: 0; }
+  .ra-green { color: var(--green); }
+  .ra-red { color: var(--red); }
+
+  /* Toast */
+  #toast {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 18px;
+    font-size: 13px;
+    box-shadow: var(--shadow);
+    opacity: 0;
+    transform: translateY(10px);
+    transition: all 0.3s;
+    z-index: 200;
+    pointer-events: none;
+    max-width: 280px;
+  }
+  #toast.show { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 600px) {
+    .stats-grid { grid-template-columns: repeat(3, 1fr); }
+    .result-grid { grid-template-columns: repeat(2, 1fr); }
+    .header-stats { display: none; }
+    .question-card { padding: 20px 16px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div>
+    <div class="header-title">PTTKHT Quiz</div>
+    <div class="header-sub">Phân tích & Thiết kế Hệ thống Thông tin</div>
+  </div>
+  <div class="header-stats" id="headerStats">
+    <div class="stat-chip">Tổng: <span>147</span> câu</div>
+    <div class="stat-chip" id="globalScoreStat" style="display:none">Điểm cao: <span id="globalBest">—</span></div>
+  </div>
+</header>
+
+<div class="container">
+  <!-- MENU SCREEN -->
+  <div id="screen-menu">
+    <div class="hero">
+      <div class="hero-badge">Ôn tập</div>
+      <h1>Trắc Nghiệm<br>Phân Tích Thiết Kế HT</h1>
+      <p>147 câu hỏi trắc nghiệm · 25 chủ đề · 1 đáp án & nhiều đáp án</p>
+    </div>
+    <div class="stats-grid">
+      <div class="stats-card"><span class="num">147</span><div class="lbl">Tổng câu hỏi</div></div>
+      <div class="stats-card"><span class="num">84</span><div class="lbl">Câu 1 đáp án</div></div>
+      <div class="stats-card"><span class="num">63</span><div class="lbl">Câu nhiều đáp án</div></div>
+    </div>
+
+    <div class="sections-title">Chọn chủ đề ôn tập</div>
+    <div class="sections-grid" id="sectionsGrid"></div>
+
+    <div class="sections-title" style="margin-top:8px">Chế độ luyện tập</div>
+    <div class="mode-row" id="modeRow">
+      <button class="mode-btn active" data-mode="sequential" onclick="selectMode(this)">
+        <span class="mode-icon">📖</span> Tuần tự
+        <div class="mode-lbl">Lần lượt từng câu</div>
+      </button>
+      <button class="mode-btn" data-mode="random" onclick="selectMode(this)">
+        <span class="mode-icon">🎲</span> Ngẫu nhiên
+        <div class="mode-lbl">Xáo trộn câu hỏi</div>
+      </button>
+      <button class="mode-btn" data-mode="wrong-only" onclick="selectMode(this)">
+        <span class="mode-icon">❌</span> Câu sai
+        <div class="mode-lbl">Ôn lại câu trả lời sai</div>
+      </button>
+    </div>
+
+    <div class="start-section">
+      <button class="select-all-btn" onclick="toggleAll()">Chọn / Bỏ tất cả</button>
+      <button class="btn-start" id="btnStart" onclick="startQuiz()">Bắt đầu luyện tập →</button>
+      <div class="start-hint" id="startHint">Chọn ít nhất 1 chủ đề để bắt đầu</div>
+    </div>
+  </div>
+
+  <!-- QUIZ SCREEN -->
+  <div id="screen-quiz">
+    <div class="quiz-topbar">
+      <div class="quiz-progress-wrap">
+        <div class="quiz-progress-label">
+          <span id="progressLabel">Câu 1 / 10</span>
+          <span id="progressScore">Đúng: 0</span>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+      </div>
+      <div class="quiz-nav-btns">
+        <button class="btn-nav" onclick="skipQuestion()">Bỏ qua →</button>
+        <button class="btn-end-quiz" onclick="confirmEnd()">Nộp bài</button>
+      </div>
+    </div>
+
+    <div class="question-card" id="questionCard">
+      <div class="q-meta">
+        <div class="q-num" id="qNum">1</div>
+        <div class="q-section" id="qSection">Phần 1</div>
+        <div class="q-type-badge" id="qTypeBadge">1 đáp án</div>
+      </div>
+      <div class="q-text" id="qText"></div>
+      <div class="options-list" id="optionsList"></div>
+      <div class="answer-feedback" id="answerFeedback"></div>
+    </div>
+
+    <div class="quiz-action-bar">
+      <button class="btn-check" id="btnCheck" onclick="checkAnswer()">Kiểm tra đáp án</button>
+      <button class="btn-next" id="btnNext" onclick="nextQuestion()" style="display:none">Câu tiếp theo →</button>
+    </div>
+
+    <div class="dot-nav" id="dotNav"></div>
+  </div>
+
+  <!-- RESULT SCREEN -->
+  <div id="screen-result">
+    <div class="result-hero">
+      <div class="result-score-ring" id="scoreRing">
+        <div class="result-score-inner">
+          <div class="score-pct" id="scorePct">0%</div>
+          <div class="score-lbl">Chính xác</div>
+        </div>
+      </div>
+      <div class="result-grade" id="resultGrade">🎉 Xuất sắc!</div>
+      <div class="result-msg" id="resultMsg">Bạn đã hoàn thành bài kiểm tra.</div>
+    </div>
+    <div class="result-grid">
+      <div class="result-card blue"><div class="rnum" id="rTotal">0</div><div class="rlbl">Tổng câu</div></div>
+      <div class="result-card green"><div class="rnum" id="rCorrect">0</div><div class="rlbl">Đúng</div></div>
+      <div class="result-card red"><div class="rnum" id="rWrong">0</div><div class="rlbl">Sai</div></div>
+      <div class="result-card yellow"><div class="rnum" id="rSkip">0</div><div class="rlbl">Bỏ qua</div></div>
+    </div>
+    <div class="result-actions">
+      <button class="btn-retry" onclick="retryWrong()">🔁 Ôn lại câu sai</button>
+      <button class="btn-retry" onclick="retryAll()">↺ Làm lại</button>
+      <button class="btn-back-menu" onclick="backToMenu()">← Về trang chủ</button>
+    </div>
+
+    <div class="sections-title">Chi tiết kết quả</div>
+    <div class="review-list" id="reviewList"></div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+// ══════════════════════════════════════════════════════
+//  QUESTION DATA
+// ══════════════════════════════════════════════════════
+const QUESTIONS = [
+// ─── PHẦN 1 ─────────────────────────────────────────
+{id:1,p:"Phần 1: Đại cương",q:"Phân tích hệ thống thông tin là quá trình mổ xẻ yêu cầu để:",t:"single",o:["Tìm ra giải pháp cho vấn đề","Xác định các yêu cầu chức năng và phi chức năng","Hiểu đúng bản chất của vấn đề","Xác định rõ hơn các yêu cầu phát triển hệ thống"],a:["C"]},
+{id:2,p:"Phần 1: Đại cương",q:"Thiết kế hệ thống trả lời câu hỏi nào?",t:"single",o:["Làm cái gì?","Tại sao phải làm?","Như thế nào?","Khi nào làm?"],a:["C"]},
+{id:3,p:"Phần 1: Đại cương",q:"Hệ thống kinh doanh dịch vụ (KDDV) bao gồm các thành phần nào?",t:"single",o:["Hệ tác nghiệp, hệ quản lý, và hệ quyết định","Hệ thống thông tin và hệ thống ra quyết định","Hệ thống của con người, phục vụ mục đích của con người","Dữ liệu, xử lý và báo cáo"],a:["C"]},
+{id:4,p:"Phần 1: Đại cương",q:"Mô hình (model) trong kỹ thuật phần mềm là:",t:"single",o:["Một chương trình chạy thử","Một dạng trừu tượng hóa cụ thể của hệ thống","Một bản vẽ chi tiết của phần mềm","Một ngôn ngữ lập trình"],a:["B"]},
+{id:5,p:"Phần 1: Đại cương",q:"Các phương pháp mô hình hóa hệ thống được phân thành những loại nào?",t:"multi",o:["Phương pháp cấu trúc","Phương pháp hướng đối tượng","Phương pháp tuần tự","Phương pháp song song"],a:["A","B"]},
+{id:6,p:"Phần 1: Đại cương",q:"Mục đích của mô hình hóa bao gồm:",t:"multi",o:["Để hiểu hệ thống","Để trao đổi với các bên liên quan","Để hoàn chỉnh hệ thống","Để thay thế hoàn toàn tài liệu văn bản"],a:["A","B","C"]},
+{id:7,p:"Phần 1: Đại cương",q:"Một hệ thống được xác định bởi các thành phần nào?",t:"multi",o:["Các phần tử","Các mối quan hệ giữa các phần tử","Sự hoạt động của hệ thống","Mục đích của hệ thống"],a:["A","B","C","D"]},
+{id:8,p:"Phần 1: Đại cương",q:"Sự tiến triển trong xử lý thông tin bao gồm các bước nào?",t:"multi",o:["Sắp xếp, tổ chức","Tổng hợp, báo cáo","Khai phá dữ liệu và dự báo","Mô hình hóa cơ sở dữ liệu vật lý"],a:["A","B","C"]},
+// ─── PHẦN 2 ─────────────────────────────────────────
+{id:9,p:"Phần 2: Quy trình phát triển",q:"Mô hình thác nước (Waterfall) phù hợp nhất khi:",t:"single",o:["Yêu cầu thay đổi liên tục","Dự án dài hạn, công nghệ mới","Yêu cầu rõ ràng, không thay đổi, dự án ngắn","Khách hàng không rõ nhu cầu"],a:["C"]},
+{id:10,p:"Phần 2: Quy trình phát triển",q:"Nhược điểm lớn nhất của mô hình thác nước là:",t:"single",o:["Quá nhiều tài liệu","Phần mềm không được tạo ra cho tới cuối quy trình","Chi phí cao","Không có kiểm thử"],a:["B"]},
+{id:11,p:"Phần 2: Quy trình phát triển",q:"Trong quy trình phát triển nhanh (RAD), nguyên mẫu (prototype) có vai trò gì?",t:"single",o:["Chỉ dùng để tham khảo, không dùng lại","Được sử dụng lại trong sản phẩm cuối","Chỉ dùng để đánh giá rủi ro","Bắt buộc phải bỏ sau mỗi vòng lặp"],a:["B"]},
+{id:12,p:"Phần 2: Quy trình phát triển",q:"Trong RUP, giai đoạn nào tập trung vào phân tích vấn đề nghiệp vụ và xác định kiến trúc hợp lý?",t:"single",o:["Inception","Elaboration","Construction","Transition"],a:["B"]},
+{id:13,p:"Phần 2: Quy trình phát triển",q:"Phân bổ công sức (effort) lớn nhất trong RUP thuộc về giai đoạn nào?",t:"single",o:["Inception (5%)","Elaboration (20%)","Construction (65%)","Transition (10%)"],a:["C"]},
+{id:14,p:"Phần 2: Quy trình phát triển",q:"Kiểm định chấp nhận (acceptance test) trong V-model được thiết kế song song với pha nào?",t:"single",o:["Mã hóa","Thiết kế module","Phân tích yêu cầu","Thiết kế kiến trúc"],a:["C"]},
+{id:15,p:"Phần 2: Quy trình phát triển",q:"Kiểm định tích hợp (integration test) trong V-model được thiết kế song song với pha nào?",t:"single",o:["Thiết kế kiến trúc","Mã hóa","Phân tích yêu cầu","Thiết kế module"],a:["A"]},
+{id:16,p:"Phần 2: Quy trình phát triển",q:"Trong RUP, \"Supplementary Specification\" mô tả các yêu cầu gì?",t:"single",o:["Chỉ các use case","Các yêu cầu phi chức năng và các ràng buộc thiết kế","Sơ đồ lớp","Kế hoạch dự án"],a:["B"]},
+{id:17,p:"Phần 2: Quy trình phát triển",q:"Trong mô hình lặp, tăng trưởng (iterative, incremental), mỗi vòng lặp thường bao gồm các pha nào?",t:"multi",o:["Phân tích yêu cầu","Thiết kế","Thể hiện (Implementation)","Kiểm định"],a:["A","B","C","D"]},
+{id:18,p:"Phần 2: Quy trình phát triển",q:"Tuyên ngôn Agile (2001) đánh giá cao những giá trị nào?",t:"multi",o:["Cá nhân và sự tương tác hơn quy trình và công cụ","Phần mềm chạy được hơn tài liệu đầy đủ","Hợp tác với khách hàng hơn đàm phán hợp đồng","Ứng phó với thay đổi hơn theo kế hoạch"],a:["A","B","C","D"]},
+{id:19,p:"Phần 2: Quy trình phát triển",q:"Quy trình RUP (Rational Unified Process) có những đặc điểm nào?",t:"multi",o:["Là một khung (framework) có thể tùy biến","Sử dụng UML để mô hình hóa","Hướng use case","Kiến trúc làm trung tâm"],a:["A","B","C","D"]},
+{id:20,p:"Phần 2: Quy trình phát triển",q:"Trong RAD, mô hình hóa xử lý (process modeling) mô tả những gì?",t:"multi",o:["Luồng thông tin cần thiết để đạt mục tiêu nghiệp vụ","Các hoạt động thêm đối tượng","Các hoạt động sửa đổi đối tượng","Các hoạt động xóa đối tượng"],a:["A","B","C","D"]},
+{id:21,p:"Phần 2: Quy trình phát triển",q:"Trong RUP, mô hình hóa nghiệp vụ (business modeling) nhằm mục đích gì?",t:"multi",o:["Hiểu vấn đề tồn tại trong tổ chức","Đề xuất các cải tiến","Thống nhất quan điểm giữa các bên liên quan","Viết mã chương trình trực tiếp"],a:["A","B","C"]},
+{id:22,p:"Phần 2: Quy trình phát triển",q:"Pha \"Construction\" trong RUP có những đặc điểm nào?",t:"multi",o:["Phát triển lặp đi lặp lại","Tăng dần sản phẩm","Tập trung vào xây dựng sản phẩm đầy đủ","Chỉ tập trung vào kiểm thử"],a:["A","B","C"]},
+// ─── PHẦN 3 ─────────────────────────────────────────
+{id:23,p:"Phần 3: Khảo sát & Yêu cầu",q:"Mục đích của quá trình khảo sát hiện trạng là:",t:"single",o:["Tiếp cận với nghiệp vụ, tìm hiểu các chức năng, quy trình","Vận hành hệ thống","Viết hợp đồng với khách hàng","Thiết kế giao diện"],a:["A"]},
+{id:24,p:"Phần 3: Khảo sát & Yêu cầu",q:"Yêu cầu chức năng (functional requirement) mô tả:",t:"single",o:["Hiệu năng của hệ thống","Ánh xạ từ đầu vào sang đầu ra","Tính bảo mật","Khả năng sử dụng lại"],a:["B"]},
+{id:25,p:"Phần 3: Khảo sát & Yêu cầu",q:"Khi xác lập dự án, \"giải pháp thô\" (preliminary solution) cần chỉ ra:",t:"single",o:["Chức năng chính, đầu vào/ra, kiến trúc tổng thể phần mềm và phần cứng","Chi tiết từng dòng mã","Hợp đồng với nhà thầu phụ","Lịch trình tuần tự"],a:["A"]},
+{id:26,p:"Phần 3: Khảo sát & Yêu cầu",q:"Tính khả thi của dự án không bao gồm loại nào dưới đây?",t:"single",o:["Khả thi về nghiệp vụ","Khả thi về kỹ thuật","Khả thi về kinh tế","Khả thi về pháp lý"],a:["D"]},
+{id:27,p:"Phần 3: Khảo sát & Yêu cầu",q:"Các yêu cầu đối với một cuộc điều tra hiện trạng bao gồm:",t:"multi",o:["Trung thực, khách quan","Không bỏ sót thông tin quan trọng","Thông tin đo đếm được","Không trùng lặp"],a:["A","B","C","D"]},
+{id:28,p:"Phần 3: Khảo sát & Yêu cầu",q:"Phương pháp điều tra hiện trạng bao gồm:",t:"multi",o:["Nghiên cứu tài liệu viết","Quan sát","Phỏng vấn","Phiếu điều tra"],a:["A","B","C","D"]},
+{id:29,p:"Phần 3: Khảo sát & Yêu cầu",q:"Đặc tả yêu cầu phần mềm (SRS) có những vai trò nào?",t:"multi",o:["Là hợp đồng giữa chủ đầu tư và người phát triển","Là cơ sở cho thiết kế","Là cơ sở cho kiểm thử","Là tài liệu hướng dẫn sử dụng cho người dùng cuối"],a:["A","B","C"]},
+// ─── PHẦN 4 ─────────────────────────────────────────
+{id:30,p:"Phần 4: Biểu đồ Use Case",q:"Trong biểu đồ use case, actor là:",t:"single",o:["Một người cụ thể","Một vai trò (role) có tương tác với hệ thống","Một chức năng của hệ thống","Một giao diện người dùng"],a:["B"]},
+{id:31,p:"Phần 4: Biểu đồ Use Case",q:"Quan hệ «include» giữa hai use case có nghĩa là:",t:"single",o:["Use case cơ sở không biết đến use case được include","Use case cơ sở chủ động gọi use case kia","Use case mở rộng bổ sung cho use case cơ sở","Hai use case kế thừa lẫn nhau"],a:["B"]},
+{id:32,p:"Phần 4: Biểu đồ Use Case",q:"Một use case tốt nên có số bước trong luồng chính là:",t:"single",o:["1-2 bước","3-9 bước","10-15 bước","Không giới hạn"],a:["B"]},
+{id:33,p:"Phần 4: Biểu đồ Use Case",q:"Use case mô tả:",t:"single",o:["Các hoạt động bên trong hệ thống","Chi tiết giao diện người dùng","Tuần tự các tương tác giữa actor và hệ thống nhằm mang lại lợi ích cho actor","Cấu trúc dữ liệu của hệ thống"],a:["C"]},
+{id:34,p:"Phần 4: Biểu đồ Use Case",q:"\"Liên kết tổ hợp\" (CRUD use case) trong use case diagram dùng để:",t:"single",o:["Hỗ trợ các mức trừu tượng khác nhau","Thay thế cho include/extend","Mô tả quan hệ kế thừa","Mô tả tác nhân"],a:["A"]},
+{id:35,p:"Phần 4: Biểu đồ Use Case",q:"Trong biểu đồ use case, nếu một chức năng \"Đăng nhập\" được sử dụng bởi nhiều use case khác, quan hệ thích hợp là:",t:"single",o:["«include» từ các use case đó tới \"Đăng nhập\"","«extend» từ \"Đăng nhập\" tới các use case","Generalization giữa các use case","Association trực tiếp"],a:["A"]},
+{id:36,p:"Phần 4: Biểu đồ Use Case",q:"Trong đặc tả use case, \"luồng sự kiện\" (flow of events) bao gồm:",t:"multi",o:["Một luồng chính","Có thể có nhiều luồng phụ","Có thể có các biến thể","Có thể có luồng ngoại lệ"],a:["A","B","C","D"]},
+{id:37,p:"Phần 4: Biểu đồ Use Case",q:"Một kịch bản (scenario) trong mô hình use case có đặc điểm nào?",t:"multi",o:["Là một thể hiện cụ thể của use case","Mô tả một cách thực hiện cụ thể","Có thể là luồng chính hoặc luồng phụ","Thay thế hoàn toàn cho use case"],a:["A","B","C"]},
+{id:38,p:"Phần 4: Biểu đồ Use Case",q:"Biểu đồ use case có thể được sử dụng để:",t:"multi",o:["Thu thập yêu cầu chức năng","Xác định phạm vi hệ thống","Giao tiếp với khách hàng","Làm cơ sở cho kiểm thử chấp nhận"],a:["A","B","C","D"]},
+{id:39,p:"Phần 4: Biểu đồ Use Case",q:"Trong use case, actor có thể là:",t:"multi",o:["Con người","Hệ thống bên ngoài","Thiết bị phần cứng","Thời gian (timer)"],a:["A","B","C","D"]},
+// ─── PHẦN 5 ─────────────────────────────────────────
+{id:40,p:"Phần 5: Biểu đồ Hoạt động",q:"Trong biểu đồ hoạt động, ký hiệu hình tròn đặc (initial node) cho biết:",t:"single",o:["Điểm kết thúc của hoạt động","Điểm khởi đầu của chuỗi hoạt động","Một quyết định rẽ nhánh","Một hành động"],a:["B"]},
+{id:41,p:"Phần 5: Biểu đồ Hoạt động",q:"Để biểu diễn các luồng song song trong biểu đồ hoạt động, ta sử dụng:",t:"single",o:["Decision node và Merge node","Fork node và Join node","Initial node và Final node","Swimlane"],a:["B"]},
+{id:42,p:"Phần 5: Biểu đồ Hoạt động",q:"Swimlane trong biểu đồ hoạt động dùng để:",t:"single",o:["Phân chia đối tượng/đơn vị tham gia hoạt động","Mô tả luồng dữ liệu","Đánh dấu thời gian thực hiện","Thay thế cho fork/join"],a:["A"]},
+{id:43,p:"Phần 5: Biểu đồ Hoạt động",q:"Node tín hiệu (signal node) trong activity diagram dùng để:",t:"single",o:["Gửi/nhận yêu cầu bất đồng bộ, không đề cập kết quả trả về","Đồng bộ hóa các luồng song song","Kết thúc hoạt động","Lưu trữ đối tượng"],a:["A"]},
+{id:44,p:"Phần 5: Biểu đồ Hoạt động",q:"Biểu đồ hoạt động (activity diagram) có thể được sử dụng để:",t:"multi",o:["Mô tả nghiệp vụ","Nhận diện use case","Mô tả luồng phức tạp trong một chức năng","Thay thế hoàn toàn class diagram"],a:["A","B","C"]},
+{id:45,p:"Phần 5: Biểu đồ Hoạt động",q:"Trong biểu đồ hoạt động, các loại node bao gồm:",t:"multi",o:["Action node (hành động)","Decision node (quyết định)","Fork/Join node (chia/hợp luồng)","Object node (đối tượng)"],a:["A","B","C","D"]},
+{id:46,p:"Phần 5: Biểu đồ Hoạt động",q:"Một biểu đồ hoạt động có những đặc điểm nào?",t:"multi",o:["Chỉ có 1 initial node","Có thể có nhiều activity final node","Có thể có nhiều flow final node","Bắt buộc phải có ít nhất 1 final node"],a:["A","B","C"]},
+{id:47,p:"Phần 5: Biểu đồ Hoạt động",q:"Nếu có hai hành động được thực hiện đồng thời, ta cần sử dụng:",t:"multi",o:["Fork để tách luồng","Join để hợp luồng","Decision để chọn nhánh","Merge để gộp nhánh"],a:["A","B"]},
+// ─── PHẦN 6 ─────────────────────────────────────────
+{id:48,p:"Phần 6: Biểu đồ Tuần tự & Trao đổi",q:"Trong biểu đồ tuần tự, thông báo đồng bộ (synchronous) được ký hiệu bằng:",t:"single",o:["Mũi tên đứt nét","Mũi tên đặc, đầu đặc","Mũi tên đặc, đầu mở","Mũi tên hai đầu"],a:["B"]},
+{id:49,p:"Phần 6: Biểu đồ Tuần tự & Trao đổi",q:"Fragment nào trong biểu đồ tuần tự dùng để thể hiện cấu trúc lặp?",t:"single",o:["alt","opt","loop","par"],a:["C"]},
+{id:50,p:"Phần 6: Biểu đồ Tuần tự & Trao đổi",q:"System Sequence Diagram (SSD) mô tả:",t:"single",o:["Chi tiết các lớp bên trong hệ thống","Hệ thống như một hộp đen, chỉ rõ tác nhân ngoài và thông báo","Cấu trúc cơ sở dữ liệu","Các hoạt động nội bộ của từng đối tượng"],a:["B"]},
+{id:51,p:"Phần 6: Biểu đồ Tuần tự & Trao đổi",q:"Trong biểu đồ tuần tự, đối tượng chủ động (active object) là đối tượng:",t:"single",o:["Khởi tạo chuỗi sự kiện/thông báo, giữ gốc ngăn xếp thực hiện","Chỉ nhận thông báo mà không gửi","Không có activation bar","Bị hủy ngay sau khi tạo"],a:["A"]},
+{id:52,p:"Phần 6: Biểu đồ Tuần tự & Trao đổi",q:"Để tạo một đối tượng mới trong biểu đồ tuần tự, ta dùng:",t:"single",o:["Một thông báo từ đối tượng gửi tới lớp của đối tượng được tạo","Một ký hiệu đặc biệt hình tam giác","Lệnh new() trong chú thích","Một fragment loại «create»"],a:["A"]},
+{id:53,p:"Phần 6: Biểu đồ Tuần tự & Trao đổi",q:"Trong biểu đồ trao đổi thông tin, đường phân làn (swimlane) được thể hiện như thế nào?",t:"single",o:["Không có trong communication diagram","Bằng các khung bao quanh từng đối tượng","Bằng cách tô màu nền","Bằng các đường kẻ ngang"],a:["B"]},
+{id:54,p:"Phần 6: Biểu đồ Tuần tự & Trao đổi",q:"Hai loại biểu đồ tương tác có cùng ngữ nghĩa (có thể chuyển đổi qua lại) là:",t:"multi",o:["Sequence diagram","Communication diagram","Timing diagram","Interaction overview diagram"],a:["A","B"]},
+{id:55,p:"Phần 6: Biểu đồ Tuần tự & Trao đổi",q:"Trong biểu đồ tuần tự, các loại fragment bao gồm:",t:"multi",o:["alt (alternative - lựa chọn)","opt (optional - tùy chọn)","loop (lặp)","par (parallel - song song)"],a:["A","B","C","D"]},
+{id:56,p:"Phần 6: Biểu đồ Tuần tự & Trao đổi",q:"Trong biểu đồ trao đổi thông tin (communication diagram), thông báo đồng thời (concurrent) có đặc điểm gì?",t:"multi",o:["Được ký hiệu bằng dấu * trước số thứ tự","Cho phép gửi nhiều thông báo cùng lúc","Sử dụng ký hiệu // cho parallel","Không thể hiện được trong communication diagram"],a:["A","B","C"]},
+// ─── PHẦN 7 ─────────────────────────────────────────
+{id:57,p:"Phần 7: Biểu đồ Lớp",q:"Trong biểu đồ lớp, ký hiệu # có nghĩa là:",t:"single",o:["Public","Private","Protected","Package"],a:["C"]},
+{id:58,p:"Phần 7: Biểu đồ Lớp",q:"Quan hệ composition (tổ hợp mạnh) được ký hiệu bằng:",t:"single",o:["Hình thoi rỗng","Hình thoi đặc","Mũi tên đứt nét","Đường thẳng không có hình thoi"],a:["B"]},
+{id:59,p:"Phần 7: Biểu đồ Lớp",q:"Số bội 1..* có nghĩa là:",t:"single",o:["Không hoặc một","Một hoặc nhiều","Chính xác một","Không hoặc nhiều"],a:["B"]},
+{id:60,p:"Phần 7: Biểu đồ Lớp",q:"Lớp trừu tượng (abstract class) trong phân tích là:",t:"single",o:["Lớp không có thuộc tính","Lớp không thể tạo đối tượng, dùng làm khái niệm chung","Lớp chỉ có phương thức tĩnh","Lớp dùng để kiểm thử"],a:["B"]},
+{id:61,p:"Phần 7: Biểu đồ Lớp",q:"Thuộc tính dẫn xuất (derived attribute) trong lớp là:",t:"single",o:["Thuộc tính được tính toán từ các thuộc tính khác","Thuộc tính khóa chính","Thuộc tính không thay đổi","Thuộc tính có giá trị mặc định"],a:["A"]},
+{id:62,p:"Phần 7: Biểu đồ Lớp",q:"Trong giai đoạn phân tích, các lớp thường được phát hiện từ:",t:"multi",o:["Các danh từ trong mô tả nghiệp vụ","Tri thức lĩnh vực","Bảng từ vựng","Mô hình nghiệp vụ"],a:["A","B","C","D"]},
+{id:63,p:"Phần 7: Biểu đồ Lớp",q:"Một hệ thống được mô hình hóa bằng biểu đồ lớp, nếu giữa hai lớp có quan hệ \"toàn phần – bộ phận\" mà bộ phận không thể tồn tại nếu không có toàn phần, đó là:",t:"multi",o:["Composition (tổ hợp mạnh)","Aggregation (tổ hợp yếu)","Dependency","Generalization"],a:["A"]},
+{id:64,p:"Phần 7: Biểu đồ Lớp",q:"Liên kết (association) giữa các lớp phân tích thể hiện:",t:"multi",o:["Quan hệ ngữ nghĩa giữa các đối tượng","Quan hệ cấu trúc giữa các đối tượng","Khả năng tương tác giữa các đối tượng","Luồng điều khiển trong hệ thống"],a:["A","B","C"]},
+{id:65,p:"Phần 7: Biểu đồ Lớp",q:"Khi hợp nhất các lớp phân tích, cần xem xét:",t:"multi",o:["Các lớp trùng lặp","Các quan hệ chung","Các thuộc tính chung để tránh dư thừa","Chỉ giữ lại lớp có tên dài nhất"],a:["A","B","C"]},
+// ─── PHẦN 8 ─────────────────────────────────────────
+{id:66,p:"Phần 8: Mô hình ER",q:"Phát biểu đúng về mô hình ER hạn chế (restricted ER) là:",t:"single",o:["Có thuộc tính đa trị","Chỉ có liên kết dạng 1-nhiều (1-N)","Cho phép liên kết nhiều ngôi","Có thực thể con"],a:["B"]},
+{id:67,p:"Phần 8: Mô hình ER",q:"Quy tắc 6 trong chuyển đổi từ ER kinh điển sang ER hạn chế yêu cầu xử lý liên kết M-N bằng cách:",t:"single",o:["Gộp hai thực thể thành một","Thực thể hóa liên kết đó thành một thực thể mới","Xóa bỏ liên kết","Thay bằng hai liên kết 1-1"],a:["B"]},
+{id:68,p:"Phần 8: Mô hình ER",q:"Trong mô hình ER kinh điển, quy tắc 4.1 xử lý thực thể con bằng cách:",t:"single",o:["Loại bỏ thực thể con, bổ sung thuộc tính của con vào cha, thêm thuộc tính phân loại","Giữ nguyên cả hai","Tạo bảng riêng cho mỗi thực thể con","Chuyển thành liên kết 1-n"],a:["A"]},
+{id:69,p:"Phần 8: Mô hình ER",q:"Mã hóa phân đoạn (block code) là loại mã hóa mà:",t:"single",o:["Mỗi đối tượng được gán một số tăng dần","Các chữ số được chia thành các trường mang ý nghĩa riêng","Mã được xây dựng dựa trên tên gọi","Mã thể hiện quan hệ cha-con"],a:["B"]},
+{id:70,p:"Phần 8: Mô hình ER",q:"Khi chuyển từ ER mở rộng sang ER kinh điển, thuộc tính đa trị của một thực thể được xử lý như thế nào?",t:"multi",o:["Bỏ qua nó","Chuyển thành thuộc tính đơn","Tạo một thực thể mới và liên kết với thực thể cũ","Gộp vào thực thể cha"],a:["C"]},
+{id:71,p:"Phần 8: Mô hình ER",q:"Trong mô hình ER mở rộng, có thể có:",t:"multi",o:["Thuộc tính đa trị","Liên kết thừa kế (thực thể con)","Liên kết nhiều ngôi","Thuộc tính phức hợp"],a:["A","B","C","D"]},
+{id:72,p:"Phần 8: Mô hình ER",q:"Trong mô hình ER hạn chế, kiểu liên kết nhiều ngôi (ternary) được xử lý bằng cách:",t:"multi",o:["Thực thể hóa thành thực thể mới","Chuyển thành nhiều liên kết nhị phân","Bỏ qua liên kết","Gộp tất cả thực thể lại"],a:["A"]},
+{id:73,p:"Phần 8: Mô hình ER",q:"Khi chuyển từ mô hình ER hạn chế sang mô hình quan hệ, một liên kết 1-N được xử lý bằng cách:",t:"multi",o:["Thêm khóa ngoại vào bảng phía N trỏ về bảng phía 1","Tạo bảng riêng cho liên kết","Gộp hai bảng làm một","Xóa bỏ liên kết"],a:["A"]},
+// ─── PHẦN 9 ─────────────────────────────────────────
+{id:74,p:"Phần 9: Phân tích cấu trúc & DFD",q:"Đặc điểm của biểu đồ phân cấp chức năng (Function Hierarchy) là:",t:"single",o:["Cho thấy trình tự xử lý","Thể hiện trao đổi thông tin giữa các chức năng","Rất dễ thành lập bằng cách phân rã dần từ trên xuống","Chỉ dùng cho thiết kế CSDL"],a:["C"]},
+{id:75,p:"Phần 9: Phân tích cấu trúc & DFD",q:"Trong DFD, tên của một chức năng (process) nên là:",t:"single",o:["Một danh từ","Một động từ","Một tính từ","Một trạng từ"],a:["B"]},
+{id:76,p:"Phần 9: Phân tích cấu trúc & DFD",q:"Ở mức ngữ cảnh (context level) của DFD, thành phần nào không xuất hiện?",t:"single",o:["Chức năng duy nhất","Đối tác","Kho dữ liệu","Luồng dữ liệu"],a:["C"]},
+{id:77,p:"Phần 9: Phân tích cấu trúc & DFD",q:"Kỹ thuật chuyển biểu đồ luồng dữ liệu (DFD) vật lý thành DFD logic cần loại bỏ:",t:"multi",o:["Yếu tố vật lý xuất hiện tường minh","Chức năng vật lý","Cấu trúc vật lý","Tất cả các kho dữ liệu"],a:["A","B","C"]},
+{id:78,p:"Phần 9: Phân tích cấu trúc & DFD",q:"Đặc tả chức năng (process specification) thường sử dụng các công cụ nào?",t:"multi",o:["Phương trình toán học","Bảng quyết định","Sơ đồ khối","Ngôn ngữ tự nhiên cấu trúc hóa"],a:["A","B","C","D"]},
+{id:79,p:"Phần 9: Phân tích cấu trúc & DFD",q:"Khi chuyển đổi DFD của hệ thống cũ sang hệ thống mới, các bước cần thực hiện:",t:"multi",o:["Khoanh các vùng cần thay đổi","Thêm các chức năng mới","Loại bỏ các chức năng cũ không cần thiết","Xóa toàn bộ biểu đồ và vẽ lại"],a:["A","B","C"]},
+// ─── PHẦN 10 ─────────────────────────────────────────
+{id:80,p:"Phần 10: Kiến trúc phần mềm",q:"Mẫu kiến trúc nào thường được dùng để tổ chức ứng dụng web thành các tầng riêng biệt?",t:"single",o:["Microservices","Layered (phân tầng)","Peer-to-Peer","Blackboard"],a:["B"]},
+{id:81,p:"Phần 10: Kiến trúc phần mềm",q:"Mẫu kiến trúc Client-Server có nhược điểm gì?",t:"single",o:["Khó mở rộng","Máy chủ có thể là điểm thất bại duy nhất (single point of failure)","Không hỗ trợ nhiều người dùng","Tốn nhiều tài nguyên mạng"],a:["B"]},
+{id:82,p:"Phần 10: Kiến trúc phần mềm",q:"Ưu điểm chính của kiến trúc Microservices là:",t:"single",o:["Quản lý tập trung dễ dàng","Các dịch vụ triển khai độc lập, dễ mở rộng","Không có chi phí giao tiếp mạng","Phù hợp với ứng dụng đơn khối"],a:["B"]},
+{id:83,p:"Phần 10: Kiến trúc phần mềm",q:"Mẫu kiến trúc Microkernel phù hợp với loại ứng dụng nào?",t:"single",o:["Ứng dụng yêu cầu mở rộng tính năng dễ dàng thông qua plugin","Ứng dụng tính toán hiệu năng cao","Ứng dụng thời gian thực","Ứng dụng nhúng"],a:["A"]},
+{id:84,p:"Phần 10: Kiến trúc phần mềm",q:"Mẫu kiến trúc Pipe-Filter thường được dùng trong:",t:"single",o:["Hệ thống xử lý dữ liệu (ETL, xử lý ảnh)","Hệ thống thương mại điện tử","Hệ thống quản lý cơ sở dữ liệu","Hệ thống nhúng"],a:["A"]},
+{id:85,p:"Phần 10: Kiến trúc phần mềm",q:"Mẫu Blackboard thường được áp dụng trong lĩnh vực nào?",t:"single",o:["Hệ thống AI, chẩn đoán y tế","Hệ thống kế toán","Hệ thống văn phòng","Hệ thống điều khiển thiết bị"],a:["A"]},
+{id:86,p:"Phần 10: Kiến trúc phần mềm",q:"Trong mẫu kiến trúc Broker, thành phần trung tâm có thể gây ra vấn đề gì?",t:"single",o:["Điểm thất bại duy nhất (single point of failure)","Tăng bảo mật","Giảm độ trễ","Khó cài đặt"],a:["A"]},
+{id:87,p:"Phần 10: Kiến trúc phần mềm",q:"Mô hình triển khai IaaS (Infrastructure as a Service) cung cấp những gì?",t:"single",o:["Máy ảo, lưu trữ, mạng","Nền tảng triển khai ứng dụng","Ứng dụng hoàn chỉnh","Hàm không máy chủ"],a:["A"]},
+{id:88,p:"Phần 10: Kiến trúc phần mềm",q:"Kiến trúc Peer-to-Peer (P2P) có những đặc điểm nào?",t:"multi",o:["Các nút vừa là client vừa là server","Không có máy chủ trung tâm","Tính mở rộng cao","Phù hợp cho chia sẻ tệp phân tán"],a:["A","B","C","D"]},
+{id:89,p:"Phần 10: Kiến trúc phần mềm",q:"Mô hình MVC (Model-View-Controller) có những thành phần nào?",t:"multi",o:["Model - quản lý dữ liệu và logic nghiệp vụ","View - hiển thị giao diện","Controller - xử lý tương tác người dùng","Database - lưu trữ dữ liệu"],a:["A","B","C"]},
+{id:90,p:"Phần 10: Kiến trúc phần mềm",q:"Trong phân tích kiến trúc, gói (package) có thể được sử dụng để:",t:"multi",o:["Tổ chức mô hình đang phát triển","Làm đơn vị quản lý cấu hình","Phân chia công việc cho nhóm phát triển","Thay thế cho lớp"],a:["A","B","C"]},
+// ─── PHẦN 11 ─────────────────────────────────────────
+{id:91,p:"Phần 11: Thiết kế hệ thống & Giao diện",q:"Thiết kế giao thức (protocol design) trong ứng dụng mobile kết nối với back-end thường dùng:",t:"single",o:["REST hoặc SOAP, với request dạng HTTP và response dạng JSON","Chỉ dùng TCP socket","Chỉ dùng file XML","Không cần giao thức"],a:["A"]},
+{id:92,p:"Phần 11: Thiết kế hệ thống & Giao diện",q:"Thiết kế báo cáo (report) thuộc loại thiết kế nào?",t:"single",o:["Thiết kế giao diện","Thiết kế cơ sở dữ liệu","Thiết kế kiến trúc","Thiết kế xử lý"],a:["A"]},
+{id:93,p:"Phần 11: Thiết kế hệ thống & Giao diện",q:"Khi thiết kế các kiểm soát (controls) trong hệ thống, cần đảm bảo:",t:"multi",o:["Tính chính xác","An toàn","Bí mật","Toàn vẹn"],a:["A","B","C","D"]},
+{id:94,p:"Phần 11: Thiết kế hệ thống & Giao diện",q:"Thiết kế giao diện người dùng (UI) cần quan tâm đến:",t:"multi",o:["Tính dễ sử dụng (usability)","Tính nhất quán (consistency)","Khả năng tiếp cận (accessibility)","Tốc độ xử lý của server"],a:["A","B","C"]},
+{id:95,p:"Phần 11: Thiết kế hệ thống & Giao diện",q:"Theo tài liệu, một trong những tiêu chuẩn chất lượng của mã (code) trong thiết kế là:",t:"multi",o:["Tuân thủ các chuẩn và quy ước mã","Dễ đọc và bảo trì","Có chú thích đầy đủ","Viết càng ngắn càng tốt"],a:["A","B","C"]},
+// ─── PHẦN 12 ─────────────────────────────────────────
+{id:96,p:"Phần 12: Thiết kế CSDL",q:"Dạng chuẩn 2NF (2NF) yêu cầu:",t:"single",o:["Miền thuộc tính là các miền đơn","Không có phụ thuộc hàm sơ đẳng vào khóa","Không có phụ thuộc hàm vào một phần của khóa (đối với khóa phức hợp)","Không có phụ thuộc bắc cầu"],a:["C"]},
+{id:97,p:"Phần 12: Thiết kế CSDL",q:"Phụ thuộc hàm A → B là sơ đẳng (prime) nếu:",t:"single",o:["A là siêu khóa","Không tồn tại A' ⊂ A mà A' → B","B là khóa","A và B cùng thuộc tính"],a:["B"]},
+{id:98,p:"Phần 12: Thiết kế CSDL",q:"Tiên đề Armstrong nào cho phép suy ra A → B từ A → C và C → B?",t:"single",o:["Phản xạ","Tăng cường","Bắc cầu","Phân rã"],a:["C"]},
+{id:99,p:"Phần 12: Thiết kế CSDL",q:"Thiết kế phi chuẩn (denormalization) nhằm mục đích chính là:",t:"single",o:["Đảm bảo dữ liệu không dư thừa","Tăng tốc độ truy cập dữ liệu (hy sinh dư thừa)","Dễ dàng thay đổi cấu trúc","Tự động tạo khóa ngoại"],a:["B"]},
+{id:100,p:"Phần 12: Thiết kế CSDL",q:"Phép kết nối tự nhiên (natural join) giữa hai quan hệ R và S cho kết quả là:",t:"single",o:["Tập hợp các bộ thỏa mãn điều kiện bằng nhau trên các thuộc tính chung tên","Tích Cartesian rồi chọn","Hợp của hai quan hệ","Giao của hai quan hệ"],a:["A"]},
+{id:101,p:"Phần 12: Thiết kế CSDL",q:"Trigger trong cơ sở dữ liệu thường được dùng để:",t:"single",o:["Tự động thực thi khi có sự kiện INSERT, UPDATE, DELETE","Thay thế cho khóa chính","Tạo chỉ mục","Sao lưu dữ liệu"],a:["A"]},
+{id:102,p:"Phần 12: Thiết kế CSDL",q:"Ràng buộc toàn vẹn tham chiếu (referential integrity) yêu cầu:",t:"multi",o:["Mọi khóa ngoại phải trùng với khóa chính của bảng tham chiếu hoặc NULL","Mọi cột phải có giá trị","Không có hai dòng giống nhau","Dữ liệu không bao giờ thay đổi"],a:["A"]},
+{id:103,p:"Phần 12: Thiết kế CSDL",q:"Một lược đồ quan hệ được gọi là 1NF nếu:",t:"multi",o:["Miền thuộc tính là các miền đơn (atomic)","Không có phụ thuộc hàm bắc cầu","Mọi khóa đều là khóa đơn","Không có thuộc tính đa trị"],a:["A"]},
+{id:104,p:"Phần 12: Thiết kế CSDL",q:"Ràng buộc toàn vẹn động (dynamic integrity constraint) có thể được đặc tả bằng:",t:"multi",o:["Tiền đề (pre-condition) và hậu đề (post-condition)","Chỉ bằng khóa ngoại","Chỉ bằng NOT NULL","Bằng chỉ mục"],a:["A"]},
+{id:105,p:"Phần 12: Thiết kế CSDL",q:"Khi thiết kế CSDL, việc thêm một cột lưu tổng số lượng bán vào bảng sản phẩm mặc dù có thể tính từ bảng chi tiết hóa đơn là ví dụ về:",t:"multi",o:["Phi chuẩn hóa (denormalization)","Chuẩn hóa lên 3NF","Tạo trigger","Tạo chỉ mục"],a:["A"]},
+// ─── PHẦN 13 ─────────────────────────────────────────
+{id:106,p:"Phần 13: OOA & RUP",q:"Trong phân tích hướng đối tượng, lớp biên (boundary class) có nhiệm vụ:",t:"single",o:["Lưu trữ dữ liệu","Điều phối luồng sự kiện của use case","Làm trung gian giữa actor và hệ thống","Cài đặt các thuật toán phức tạp"],a:["C"]},
+{id:107,p:"Phần 13: OOA & RUP",q:"Một use case thường được hiện thực hóa bởi bao nhiêu lớp điều khiển (control class)?",t:"single",o:["Không có lớp điều khiển","Một lớp điều khiển (có thể nhiều nếu phức tạp)","Luôn luôn một lớp","Bằng số lượng actor"],a:["B"]},
+{id:108,p:"Phần 13: OOA & RUP",q:"Mô hình 4+1 của Kruchten sử dụng view nào để kết nối các view còn lại?",t:"single",o:["Logical view","Physical view","Use-case view","Development view"],a:["C"]},
+{id:109,p:"Phần 13: OOA & RUP",q:"Trong RUP, luồng công việc (workflow) \"Analysis & Design\" thuộc:",t:"single",o:["Công việc phụ","Công việc chính","Chỉ có trong giai đoạn Inception","Chỉ có trong giai đoạn Transition"],a:["B"]},
+{id:110,p:"Phần 13: OOA & RUP",q:"Lớp điều khiển (control class) trong phân tích use case có đặc điểm:",t:"single",o:["Phụ thuộc use case, độc lập môi trường","Phụ thuộc môi trường, độc lập use case","Vừa phụ thuộc use case vừa phụ thuộc môi trường","Độc lập hoàn toàn"],a:["A"]},
+{id:111,p:"Phần 13: OOA & RUP",q:"Trong hiện thực hóa use case, một lớp biên (boundary) thường được tạo cho:",t:"single",o:["Mỗi cặp tác nhân (actor) và use case","Mỗi use case","Mỗi actor","Mỗi lớp thực thể"],a:["A"]},
+{id:112,p:"Phần 13: OOA & RUP",q:"Khi tìm thuộc tính cho lớp phân tích, nguồn thông tin chính là:",t:"single",o:["Các \"danh từ\" trong mô tả use case mà không chuyển thành lớp","Các động từ","Các câu hỏi của khách hàng","Các ràng buộc toàn vẹn"],a:["A"]},
+{id:113,p:"Phần 13: OOA & RUP",q:"Cơ chế phân tích (analysis mechanism) \"Persistency\" dùng để:",t:"single",o:["Lưu trữ dữ liệu lâu dài","Giao tiếp giữa các tiến trình","Mã hóa thông tin","Định tuyến thông điệp"],a:["A"]},
+{id:114,p:"Phần 13: OOA & RUP",q:"Trong RUP, ai thường đảm nhận vai trò \"người thiết kế\" (designer)?",t:"single",o:["Người chịu trách nhiệm xác định kiến trúc và chi tiết thiết kế","Khách hàng","Người dùng cuối","Quản lý dự án"],a:["A"]},
+{id:115,p:"Phần 13: OOA & RUP",q:"Mẫu (pattern) khác với khung (framework) ở những điểm nào?",t:"multi",o:["Mẫu là giải pháp chung cho vấn đề trong một ngữ cảnh","Khung là cách tiếp cận tổng quát cung cấp giải pháp khung","Mẫu thường trừu tượng hơn khung","Khung thường có mã nguồn cụ thể"],a:["A","B","C","D"]},
+{id:116,p:"Phần 13: OOA & RUP",q:"Phân bổ hành vi trong hiện thực hóa use case tuân theo nguyên tắc nào?",t:"multi",o:["Dữ liệu đi cùng chức năng","Tách riêng dữ liệu và chức năng","Mọi hành vi đều thuộc về control class","Boundary class đảm nhận mọi xử lý"],a:["A"]},
+{id:117,p:"Phần 13: OOA & RUP",q:"Trong phân tích kiến trúc, \"key abstraction\" (trừu tượng chính) có nguồn từ đâu?",t:"multi",o:["Tri thức lĩnh vực","Yêu cầu hệ thống","Bảng từ vựng","Mô hình nghiệp vụ"],a:["A","B","C","D"]},
+{id:118,p:"Phần 13: OOA & RUP",q:"Cơ chế phân tích (analysis mechanism) thường bao gồm:",t:"multi",o:["Persistency (lưu trữ lâu dài)","Security (bảo mật)","Transaction management (quản lý giao dịch)","GUI layout (bố trí giao diện)"],a:["A","B","C"]},
+{id:119,p:"Phần 13: OOA & RUP",q:"Trong biểu đồ tuần tự mức hệ thống (SSD), thành phần nào được coi là \"hộp đen\"?",t:"multi",o:["Toàn bộ hệ thống","Từng đối tượng bên trong","Actor","Cơ sở dữ liệu"],a:["A"]},
+{id:120,p:"Phần 13: OOA & RUP",q:"Khi hợp nhất các lớp phân tích, cần xem xét những yếu tố nào?",t:"multi",o:["Các lớp có chức năng trùng lặp","Các lớp có quan hệ chung","Các lớp có thuộc tính chung","Loại bỏ tất cả lớp biên"],a:["A","B","C"]},
+// ─── PHẦN 14 ─────────────────────────────────────────
+{id:121,p:"Phần 14: Mô hình Xoắn ốc",q:"Trong mô hình xoắn ốc (Spiral model), mỗi vòng lặp không bao gồm phần nào sau đây?",t:"single",o:["Xác định đối tượng (objectives)","Định lượng và giảm thiểu rủi ro","Phát triển và đánh giá","Viết tài liệu chi tiết cho toàn bộ hệ thống"],a:["D"]},
+{id:122,p:"Phần 14: Mô hình Xoắn ốc",q:"Mô hình xoắn ốc đặc biệt phù hợp khi:",t:"single",o:["Yêu cầu được xác định rõ ràng từ đầu","Dự án có độ rủi ro từ trung bình đến cao, khách hàng không chắc chắn về yêu cầu","Dự án rất nhỏ, thời gian ngắn","Công nghệ hoàn toàn ổn định"],a:["B"]},
+{id:123,p:"Phần 14: Mô hình Xoắn ốc",q:"Trong mô hình xoắn ốc, vòng trong cùng thường tập trung vào:",t:"single",o:["Thiết kế kiến trúc","Tính khả thi của dự án","Kiểm thử chấp nhận","Triển khai sản phẩm"],a:["B"]},
+{id:124,p:"Phần 14: Mô hình Xoắn ốc",q:"Nhược điểm của mô hình xoắn ốc bao gồm:",t:"multi",o:["Quản lý phức tạp","Không biết sớm điểm kết thúc của dự án","Vòng lặp có thể vô hạn","Phù hợp với dự án nhỏ, rủi ro thấp"],a:["A","B","C"]},
+{id:125,p:"Phần 14: Mô hình Xoắn ốc",q:"Quy trình thác nước (Waterfall) có những ưu điểm nào?",t:"multi",o:["Đơn giản, dễ hiểu","Dễ quản lý, mỗi giai đoạn có sản phẩm xác định","Tiến trình và kết quả được tài liệu tốt","Cho phép thay đổi yêu cầu dễ dàng ở bất kỳ giai đoạn nào"],a:["A","B","C"]},
+// ─── PHẦN 15 ─────────────────────────────────────────
+{id:126,p:"Phần 15: Mã hóa & Chất lượng mã",q:"Tiêu chuẩn chất lượng của mã (code) không bao gồm:",t:"single",o:["Không nhập nhằng","Có khả năng mở rộng và xen thêm","Ngắn gọn","Chứa càng nhiều thông tin càng tốt, kể cả không liên quan"],a:["D"]},
+{id:127,p:"Phần 15: Mã hóa & Chất lượng mã",q:"Loại mã hóa trong đó mã số thể hiện quan hệ cha – con giữa các đối tượng được gọi là:",t:"single",o:["Mã hóa liên tiếp","Mã hóa phân cấp","Mã hóa diễn nghĩa","Mã hóa theo lát"],a:["B"]},
+{id:128,p:"Phần 15: Mã hóa & Chất lượng mã",q:"Các loại mã hóa được đề cập trong tài liệu bao gồm:",t:"multi",o:["Mã hóa liên tiếp","Mã hóa theo lát","Mã hóa phân đoạn","Mã hóa diễn nghĩa"],a:["A","B","C","D"]},
+// ─── PHẦN 16 ─────────────────────────────────────────
+{id:129,p:"Phần 16: Quy tắc ER",q:"Quy tắc 2 trong chuyển đổi từ ER mở rộng sang ER kinh điển yêu cầu xử lý thuộc tính đa trị của một kiểu liên kết bằng cách:",t:"single",o:["Bỏ qua thuộc tính đó","Thực thể hóa kiểu liên kết đó, rồi áp dụng quy tắc 1","Chuyển thuộc tính đó thành thuộc tính của một thực thể tham gia liên kết","Tạo một liên kết mới"],a:["B"]},
+{id:130,p:"Phần 16: Quy tắc ER",q:"Quy tắc 3 xử lý thuộc tính phức hợp (composite attribute) bằng cách:",t:"single",o:["Thay thuộc tính phức hợp bởi các thuộc tính hợp thành (thành phần)","Xóa bỏ thuộc tính đó","Chuyển thành một thực thể riêng","Giữ nguyên, coi như thuộc tính đơn"],a:["A"]},
+{id:131,p:"Phần 16: Quy tắc ER",q:"Quy tắc 4.2 xử lý kiểu thực thể con (subclass) bằng cách:",t:"single",o:["Gộp thực thể con vào thực thể cha","Thay mối quan hệ thừa kế bằng một kiểu liên kết giữa cha và con, với ứng số tối đa đều là 1","Tạo bảng riêng cho mỗi thực thể con","Xóa bỏ thực thể con"],a:["B"]},
+{id:132,p:"Phần 16: Quy tắc ER",q:"Quy tắc 5 trong chuyển đổi từ ER kinh điển sang ER hạn chế (xử lý liên kết 1-1) có thể thực hiện bằng cách:",t:"single",o:["Gộp hai kiểu thực thể có quan hệ 1-1 thành một kiểu thực thể duy nhất","Luôn giữ nguyên hai thực thể và thêm khóa ngoại","Chuyển liên kết 1-1 thành liên kết 1-n","Xóa bỏ liên kết"],a:["A"]},
+{id:133,p:"Phần 16: Quy tắc ER",q:"Các quy tắc biến đổi từ ER mở rộng sang ER kinh điển bao gồm:",t:"multi",o:["Quy tắc 1: Xử lý thuộc tính đa trị của thực thể","Quy tắc 2: Xử lý thuộc tính đa trị của liên kết","Quy tắc 3: Xử lý thuộc tính phức hợp","Quy tắc 4: Xử lý thực thể con"],a:["A","B","C","D"]},
+// ─── PHẦN 17 ─────────────────────────────────────────
+{id:134,p:"Phần 17: Kiến trúc nâng cao",q:"Mẫu kiến trúc Event-Driven (hướng sự kiện) nhấn mạnh giao tiếp giữa các thành phần thông qua:",t:"single",o:["Các lời gọi hàm đồng bộ","Các sự kiện bất đồng bộ","Các biến chia sẻ toàn cục","Các tệp cấu hình"],a:["B"]},
+{id:135,p:"Phần 17: Kiến trúc nâng cao",q:"Mẫu kiến trúc Component-Based phù hợp với loại ứng dụng nào?",t:"single",o:["Hệ thống AI phức tạp","Các khuôn khổ GUI (GUI frameworks) và SDK","Hệ thống xử lý giao dịch trực tuyến","Hệ thống nhúng thời gian thực"],a:["B"]},
+{id:136,p:"Phần 17: Kiến trúc nâng cao",q:"Trong mẫu kiến trúc Monolithic, tất cả các thành phần của ứng dụng được:",t:"single",o:["Triển khai độc lập trên nhiều máy chủ","Tích hợp chặt chẽ vào một cơ sở mã duy nhất và triển khai cùng nhau","Tổ chức thành các dịch vụ nhỏ giao tiếp qua mạng","Chạy trên môi trường serverless"],a:["B"]},
+{id:137,p:"Phần 17: Kiến trúc nâng cao",q:"Mẫu kiến trúc Space-Based thường được sử dụng cho:",t:"single",o:["Ứng dụng có yêu cầu khả năng mở rộng rất cao (high scalability)","Ứng dụng văn phòng đơn giản","Hệ thống nhúng","Ứng dụng di động offline"],a:["A"]},
+{id:138,p:"Phần 17: Kiến trúc nâng cao",q:"Trong mẫu kiến trúc Event-Bus, các thành phần giao tiếp với nhau thông qua:",t:"single",o:["Một máy chủ trung tâm xử lý mọi yêu cầu","Bus sự kiện bằng cách xuất bản và đăng ký sự kiện","Các tệp chia sẻ trên hệ thống tệp","Bộ nhớ dùng chung"],a:["B"]},
+{id:139,p:"Phần 17: Kiến trúc nâng cao",q:"Mẫu kiến trúc Service-Oriented Architecture (SOA) có những đặc điểm nào?",t:"multi",o:["Các dịch vụ giao tiếp qua mạng","Mỗi dịch vụ là một đơn vị độc lập với giao diện xác định rõ","Phù hợp để tích hợp các hệ thống cũ (legacy) với hệ thống mới","Tất cả dịch vụ phải chạy trên cùng một máy chủ"],a:["A","B","C"]},
+// ─── PHẦN 18 ─────────────────────────────────────────
+{id:140,p:"Phần 18: Cloud & Triển khai",q:"Dịch vụ PaaS (Platform as a Service) cung cấp:",t:"single",o:["Máy ảo và lưu trữ","Nền tảng triển khai ứng dụng (ví dụ: App Engine, Elastic Beanstalk)","Ứng dụng hoàn chỉnh (Gmail, Salesforce)","Chức năng không máy chủ (AWS Lambda)"],a:["B"]},
+{id:141,p:"Phần 18: Cloud & Triển khai",q:"Dịch vụ SaaS (Software as a Service) cung cấp:",t:"single",o:["Cơ sở hạ tầng ảo hóa","Nền tảng phát triển","Ứng dụng hoàn chỉnh trên cloud","Môi trường chạy hàm riêng lẻ"],a:["C"]},
+{id:142,p:"Phần 18: Cloud & Triển khai",q:"Các loại dịch vụ cloud được đề cập trong tài liệu bao gồm:",t:"multi",o:["IaaS","PaaS","SaaS","FaaS"],a:["A","B","C","D"]},
+// ─── PHẦN 19 ─────────────────────────────────────────
+{id:143,p:"Phần 19: Thiết kế Giao diện chi tiết",q:"Khi thiết kế menu/toolbar, yếu tố nào cần được quan tâm?",t:"single",o:["Màu sắc nền","Đặt tên và thứ tự các mục","Kích thước font chữ","Hiệu ứng hoạt hình"],a:["B"]},
+{id:144,p:"Phần 19: Thiết kế Giao diện chi tiết",q:"Thiết kế landing page thuộc loại thiết kế nào trong các thiết kế giao diện?",t:"single",o:["Thiết kế form","Thiết kế menu","Thiết kế web page","Thiết kế báo cáo"],a:["C"]},
+{id:145,p:"Phần 19: Thiết kế Giao diện chi tiết",q:"Khi thiết kế form/Web page, cần đảm bảo các yếu tố:",t:"multi",o:["Bố cục hợp lý","Dễ nhập liệu","Có thông báo lỗi rõ ràng","Sử dụng nhiều màu sắc sặc sỡ"],a:["A","B","C"]},
+// ─── PHẦN 20 ─────────────────────────────────────────
+{id:146,p:"Phần 20: Đại số Quan hệ",q:"Phép chiếu (π) trong đại số quan hệ có tác dụng:",t:"single",o:["Lọc các bộ thỏa mãn điều kiện","Lấy một tập con các cột (thuộc tính) từ quan hệ","Kết hợp hai quan hệ","Loại bỏ các bộ trùng lặp"],a:["B"]},
+{id:147,p:"Phần 20: Đại số Quan hệ",q:"Phép chọn (σ) trong đại số quan hệ có tác dụng:",t:"single",o:["Chọn một tập con các cột","Lọc các bộ (hàng) thỏa mãn điều kiện cho trước","Kết nối tự nhiên hai quan hệ","Tích Cartesian"],a:["B"]},
+{id:148,p:"Phần 20: Đại số Quan hệ",q:"Phân rã một quan hệ R thành hai quan hệ S và T được gọi là phân rã không mất mát thông tin (lossless-join) nếu:",t:"single",o:["S và T là chiếu của R, và kết nối tự nhiên của S và T bằng R","S và T có giao khác rỗng","S và T có cùng số bộ","S và T có cùng khóa chính"],a:["A"]},
+{id:149,p:"Phần 20: Đại số Quan hệ",q:"Các phép toán đại số quan hệ cơ bản được đề cập trong tài liệu bao gồm:",t:"multi",o:["Phép chiếu (π)","Phép chọn (σ)","Phép kết nối (⋈)","Phép chia (÷)"],a:["A","B","C"]},
+// ─── PHẦN 21 ─────────────────────────────────────────
+{id:150,p:"Phần 21: Tiên đề Armstrong",q:"Tiên đề phản xạ (Reflexivity) trong hệ tiên đề Armstrong phát biểu:",t:"single",o:["Nếu A → B thì A, C → B","Nếu B ⊆ A thì A → B","Nếu A → B và B → C thì A → C","Nếu A → B thì A → D với mọi D ⊆ B"],a:["B"]},
+{id:151,p:"Phần 21: Tiên đề Armstrong",q:"Hệ tiên đề Armstrong bao gồm các tiên đề nào?",t:"multi",o:["Phản xạ (Reflexivity)","Tăng cường (Augmentation)","Bắc cầu (Transitivity)","Phân rã (Decomposition) – là hệ quả, không phải tiên đề gốc"],a:["A","B","C"]},
+// ─── PHẦN 22 ─────────────────────────────────────────
+{id:152,p:"Phần 22: Dạng chuẩn 3NF & Di thường",q:"Một lược đồ quan hệ đạt dạng chuẩn 3NF nếu:",t:"single",o:["Là 1NF và mọi thuộc tính không khóa phụ thuộc hàm trực tiếp vào khóa (không phụ thuộc bắc cầu)","Là 2NF và mọi thuộc tính đều là khóa chính","Là 1NF và không có thuộc tính đa trị","Là 2NF và khóa chính chỉ có một thuộc tính"],a:["A"]},
+{id:153,p:"Phần 22: Dạng chuẩn 3NF & Di thường",q:"Hiện tượng \"di thường dữ liệu\" (anomaly) khi cập nhật, xóa, bổ sung thường xảy ra do:",t:"single",o:["Cơ sở dữ liệu quá nhỏ","Quan hệ chưa được chuẩn hóa (dư thừa dữ liệu)","Thiếu chỉ mục","Sử dụng quá nhiều khóa ngoại"],a:["B"]},
+{id:154,p:"Phần 22: Dạng chuẩn 3NF & Di thường",q:"Các dạng di thường dữ liệu (anomalies) được đề cập bao gồm:",t:"multi",o:["Di thường khi cập nhật","Di thường khi xóa bỏ","Di thường khi bổ sung","Di thường khi truy vấn"],a:["A","B","C"]},
+// ─── PHẦN 23 ─────────────────────────────────────────
+{id:155,p:"Phần 23: Ràng buộc toàn vẹn & Chỉ mục",q:"Ràng buộc NOT NULL, DEFAULT, CHECK (miền giá trị) thuộc loại ràng buộc nào?",t:"single",o:["Ràng buộc trên thuộc tính","Ràng buộc trên bộ","Ràng buộc trên quan hệ","Ràng buộc động"],a:["A"]},
+{id:156,p:"Phần 23: Ràng buộc toàn vẹn & Chỉ mục",q:"Nguyên tắc cơ bản khi thiết kế chỉ mục (index) trong CSDL là:",t:"single",o:["Lập chỉ mục trên mọi cột của bảng","Lập chỉ mục trên thuộc tính thường xuyên được tìm kiếm","Không bao giờ lập chỉ mục","Chỉ lập chỉ mục trên khóa chính"],a:["B"]},
+{id:157,p:"Phần 23: Ràng buộc toàn vẹn & Chỉ mục",q:"Ràng buộc toàn vẹn tĩnh (static integrity) trên thuộc tính bao gồm:",t:"multi",o:["Tồn tại (NOT NULL)","Miền giá trị (CHECK)","Giá trị mặc định (DEFAULT)","Khóa ngoại (FOREIGN KEY)"],a:["A","B","C"]},
+// ─── PHẦN 24 ─────────────────────────────────────────
+{id:158,p:"Phần 24: UML chi tiết",q:"Trong biểu đồ hoạt động, node dùng để hợp nhất nhiều luồng điều khiển (không xét tính đồng thời) được gọi là:",t:"single",o:["Merge node","Join node","Fork node","Decision node"],a:["A"]},
+{id:159,p:"Phần 24: UML chi tiết",q:"Trong biểu đồ tuần tự, ký hiệu ref trong fragment dùng để:",t:"single",o:["Tham chiếu tới biểu đồ tuần tự khác","Lặp một đoạn","Rẽ nhánh có điều kiện","Thực hiện song song"],a:["A"]},
+{id:160,p:"Phần 24: UML chi tiết",q:"Trong biểu đồ lớp, quan hệ dependency (phụ thuộc) được ký hiệu bằng:",t:"single",o:["Đường thẳng có hình thoi trắng","Mũi tên đứt nét","Mũi tên liền nét, đầu tam giác trắng","Đường thẳng không mũi tên"],a:["B"]},
+{id:161,p:"Phần 24: UML chi tiết",q:"Quan hệ generalization (thừa kế) giữa hai lớp được ký hiệu bằng:",t:"single",o:["Mũi tên đứt nét, đầu tam giác trắng","Mũi tên liền nét, đầu tam giác trắng","Đường thẳng có hình thoi đặc","Mũi tên đứt nét thường"],a:["B"]},
+{id:162,p:"Phần 24: UML chi tiết",q:"Loại thuộc tính static (class attribute) trong lớp khác với instance attribute ở chỗ:",t:"single",o:["Nó được chia sẻ bởi tất cả các đối tượng của lớp","Mỗi đối tượng có một bản sao riêng","Nó không thể thay đổi giá trị","Nó chỉ dùng trong phương thức tĩnh"],a:["A"]},
+{id:163,p:"Phần 24: UML chi tiết",q:"Các node trong biểu đồ hoạt động có thể là:",t:"multi",o:["Action node","Object node","Decision node","Merge node"],a:["A","B","C","D"]},
+// ─── PHẦN 25 ─────────────────────────────────────────
+{id:164,p:"Phần 25: Các khái niệm bổ sung",q:"\"Bảng từ vựng\" (Glossary) trong RUP dùng để:",t:"single",o:["Thay thế cho use case model","Định nghĩa các thuật ngữ quan trọng dùng chung trong dự án","Lưu trữ mã nguồn","Ghi lại kế hoạch kiểm thử"],a:["B"]},
+{id:165,p:"Phần 25: Các khái niệm bổ sung",q:"Trong biểu đồ luồng dữ liệu (DFD), \"tác nhân trong\" (internal agent) là:",t:"single",o:["Một thực thể bên ngoài hệ thống","Một chức năng hay hệ con được mô tả ở trang khác nhưng trao đổi thông tin với trang hiện tại","Một kho dữ liệu","Một luồng dữ liệu"],a:["B"]},
+{id:166,p:"Phần 25: Các khái niệm bổ sung",q:"Trong biểu đồ hoạt động, \"object node\" dùng để:",t:"single",o:["Lưu trữ đối tượng tạm thời","Biểu diễn dữ liệu vào/ra của một hoạt động","Khởi tạo đối tượng mới","Kết thúc luồng đối tượng"],a:["B"]},
+{id:167,p:"Phần 25: Các khái niệm bổ sung",q:"Hai mức độ mô hình hóa được đề cập trong tài liệu bao gồm:",t:"multi",o:["Mức logic","Mức vật lý","Mức khái niệm","Mức cài đặt"],a:["A","B"]},
+];
+
+// ══════════════════════════════════════════════════════
+//  APP STATE
+// ══════════════════════════════════════════════════════
+const SECTIONS = [...new Set(QUESTIONS.map(q => q.p))];
+const SECTION_COUNTS = {};
+SECTIONS.forEach(s => { SECTION_COUNTS[s] = QUESTIONS.filter(q => q.p === s).length; });
+
+let selectedSections = new Set(SECTIONS);
+let quizMode = 'sequential';
+let quizQuestions = [];
+let currentIdx = 0;
+let userAnswers = {}; // idx -> Set of letters
+let checkedQuestions = new Set();
+let correctCount = 0;
+let wrongCount = 0;
+let skippedCount = 0;
+let wrongIds = new Set(JSON.parse(localStorage.getItem('wrongIds') || '[]'));
+let bestScore = parseFloat(localStorage.getItem('bestScore') || '0');
+
+// ══════════════════════════════════════════════════════
+//  BUILD MENU
+// ══════════════════════════════════════════════════════
+function buildMenu() {
+  const grid = document.getElementById('sectionsGrid');
+  grid.innerHTML = '';
+  SECTIONS.forEach(sec => {
+    const div = document.createElement('div');
+    div.className = 'section-card selected';
+    div.dataset.sec = sec;
+    div.onclick = () => toggleSection(div, sec);
+    div.innerHTML = `<span class="sec-name">${sec}</span><span class="sec-count">${SECTION_COUNTS[sec]} câu</span><span class="sec-check">✓</span>`;
+    grid.appendChild(div);
+  });
+  updateBestScore();
+}
+
+function toggleSection(el, sec) {
+  if (selectedSections.has(sec)) {
+    selectedSections.delete(sec);
+    el.classList.remove('selected');
+    el.querySelector('.sec-check').textContent = '';
+  } else {
+    selectedSections.add(sec);
+    el.classList.add('selected');
+    el.querySelector('.sec-check').textContent = '✓';
+  }
+  updateStartBtn();
+}
+
+let allSelected = true;
+function toggleAll() {
+  allSelected = !allSelected;
+  document.querySelectorAll('.section-card').forEach(el => {
+    const sec = el.dataset.sec;
+    if (allSelected) {
+      selectedSections.add(sec);
+      el.classList.add('selected');
+      el.querySelector('.sec-check').textContent = '✓';
+    } else {
+      selectedSections.delete(sec);
+      el.classList.remove('selected');
+      el.querySelector('.sec-check').textContent = '';
+    }
+  });
+  updateStartBtn();
+}
+
+function selectMode(btn) {
+  document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  quizMode = btn.dataset.mode;
+  updateStartBtn();
+}
+
+function updateStartBtn() {
+  const btn = document.getElementById('btnStart');
+  const hint = document.getElementById('startHint');
+  if (quizMode === 'wrong-only') {
+    if (wrongIds.size === 0) {
+      btn.disabled = true;
+      hint.textContent = 'Chưa có câu sai nào để ôn tập';
+    } else {
+      btn.disabled = false;
+      hint.textContent = `${wrongIds.size} câu sai sẽ được ôn tập`;
+    }
+  } else if (selectedSections.size === 0) {
+    btn.disabled = true;
+    hint.textContent = 'Chọn ít nhất 1 chủ đề để bắt đầu';
+  } else {
+    const count = QUESTIONS.filter(q => selectedSections.has(q.p)).length;
+    btn.disabled = false;
+    hint.textContent = `${count} câu hỏi sẽ được luyện tập`;
+  }
+}
+
+function updateBestScore() {
+  if (bestScore > 0) {
+    document.getElementById('globalScoreStat').style.display = 'flex';
+    document.getElementById('globalBest').textContent = Math.round(bestScore) + '%';
+  }
+}
+
+// ══════════════════════════════════════════════════════
+//  START QUIZ
+// ══════════════════════════════════════════════════════
+function startQuiz() {
+  let pool;
+  if (quizMode === 'wrong-only') {
+    pool = QUESTIONS.filter(q => wrongIds.has(q.id));
+  } else {
+    pool = QUESTIONS.filter(q => selectedSections.has(q.p));
+  }
+  if (quizMode === 'random' || quizMode === 'wrong-only') {
+    pool = [...pool].sort(() => Math.random() - 0.5);
+  }
+  quizQuestions = pool;
+  currentIdx = 0;
+  userAnswers = {};
+  checkedQuestions = new Set();
+  correctCount = 0; wrongCount = 0; skippedCount = 0;
+
+  document.getElementById('screen-menu').style.display = 'none';
+  document.getElementById('screen-quiz').style.display = 'block';
+  document.getElementById('screen-result').style.display = 'none';
+
+  buildDotNav();
+  renderQuestion();
+}
+
+// ══════════════════════════════════════════════════════
+//  RENDER QUESTION
+// ══════════════════════════════════════════════════════
+function renderQuestion() {
+  if (currentIdx >= quizQuestions.length) { showResults(); return; }
+  const q = quizQuestions[currentIdx];
+  const isMulti = q.t === 'multi';
+  const isChecked = checkedQuestions.has(currentIdx);
+
+  // Update progress
+  document.getElementById('progressLabel').textContent = `Câu ${currentIdx+1} / ${quizQuestions.length}`;
+  document.getElementById('progressScore').textContent = `Đúng: ${correctCount}`;
+  document.getElementById('progressFill').style.width = ((currentIdx+1)/quizQuestions.length*100) + '%';
+
+  // Question meta
+  document.getElementById('qNum').textContent = currentIdx + 1;
+  document.getElementById('qSection').textContent = q.p;
+  const badge = document.getElementById('qTypeBadge');
+  badge.className = `q-type-badge ${isMulti ? 'multi' : 'single'}`;
+  badge.textContent = isMulti ? 'Nhiều đáp án' : '1 đáp án';
+
+  document.getElementById('qText').textContent = q.q;
+
+  const opts = document.getElementById('optionsList');
+  opts.innerHTML = '';
+  const letters = ['A','B','C','D'];
+  q.o.forEach((opt, i) => {
+    const letter = letters[i];
+    const isCorrect = q.a.includes(letter);
+    const isSelected = (userAnswers[currentIdx] || new Set()).has(letter);
+
+    const div = document.createElement('div');
+    div.className = `option-item${isMulti ? ' multi-type' : ''}`;
+    if (isChecked) {
+      div.classList.add('locked');
+      if (isCorrect && isSelected) div.classList.add('correct');
+      else if (!isCorrect && isSelected) div.classList.add('wrong');
+      else if (isCorrect && !isSelected) div.classList.add('missed');
+    } else if (isSelected) {
+      div.classList.add('selected');
+    }
+    if (!isChecked) div.onclick = () => selectOption(i);
+
+    div.innerHTML = `<div class="opt-box">${letter}</div><div class="opt-text">${opt}</div>`;
+    opts.appendChild(div);
+  });
+
+  // Feedback
+  const fb = document.getElementById('answerFeedback');
+  fb.className = 'answer-feedback';
+  fb.textContent = '';
+  if (isChecked) {
+    const sel = userAnswers[currentIdx] || new Set();
+    const correct = q.a.sort().join(',') === [...sel].sort().join(',');
+    if (correct) {
+      fb.className = 'answer-feedback correct-fb';
+      fb.textContent = '✓ Chính xác! ' + getAnswerText(q);
+    } else {
+      fb.className = 'answer-feedback wrong-fb';
+      fb.textContent = '✗ Sai rồi. Đáp án đúng: ' + getAnswerText(q);
+    }
+  }
+
+  // Buttons
+  const btnCheck = document.getElementById('btnCheck');
+  const btnNext = document.getElementById('btnNext');
+  if (isChecked) {
+    btnCheck.style.display = 'none';
+    btnNext.style.display = 'block';
+    btnNext.textContent = currentIdx === quizQuestions.length - 1 ? 'Xem kết quả →' : 'Câu tiếp theo →';
+  } else {
+    btnCheck.style.display = 'block';
+    btnNext.style.display = 'none';
+    btnCheck.disabled = !(userAnswers[currentIdx] && userAnswers[currentIdx].size > 0);
+  }
+
+  document.getElementById('questionCard').className = `question-card${isChecked ? ' answered' : ''}`;
+  updateDots();
+}
+
+function getAnswerText(q) {
+  const letters = ['A','B','C','D'];
+  return q.a.map(l => `(${l}) ${q.o[letters.indexOf(l)]}`).join(' | ');
+}
+
+function selectOption(i) {
+  const q = quizQuestions[currentIdx];
+  const letter = ['A','B','C','D'][i];
+  if (!userAnswers[currentIdx]) userAnswers[currentIdx] = new Set();
+
+  if (q.t === 'single') {
+    userAnswers[currentIdx] = new Set([letter]);
+  } else {
+    if (userAnswers[currentIdx].has(letter)) userAnswers[currentIdx].delete(letter);
+    else userAnswers[currentIdx].add(letter);
+  }
+  renderQuestion();
+}
+
+function checkAnswer() {
+  if (!userAnswers[currentIdx] || userAnswers[currentIdx].size === 0) return;
+  const q = quizQuestions[currentIdx];
+  const sel = userAnswers[currentIdx];
+  const isCorrect = q.a.sort().join(',') === [...sel].sort().join(',');
+
+  checkedQuestions.add(currentIdx);
+  if (isCorrect) { correctCount++; wrongIds.delete(q.id); }
+  else { wrongCount++; wrongIds.add(q.id); }
+
+  localStorage.setItem('wrongIds', JSON.stringify([...wrongIds]));
+  renderQuestion();
+}
+
+function nextQuestion() {
+  currentIdx++;
+  if (currentIdx >= quizQuestions.length) showResults();
+  else renderQuestion();
+}
+
+function skipQuestion() {
+  if (checkedQuestions.has(currentIdx)) { nextQuestion(); return; }
+  skippedCount++;
+  checkedQuestions.add(currentIdx);
+  currentIdx++;
+  if (currentIdx >= quizQuestions.length) showResults();
+  else renderQuestion();
+}
+
+function confirmEnd() {
+  // Count remaining
+  const remaining = quizQuestions.length - checkedQuestions.size;
+  if (remaining > 0) {
+    // auto-skip remaining
+    for (let i = 0; i < quizQuestions.length; i++) {
+      if (!checkedQuestions.has(i)) { skippedCount++; checkedQuestions.add(i); }
+    }
+  }
+  showResults();
+}
+
+// ══════════════════════════════════════════════════════
+//  DOT NAV
+// ══════════════════════════════════════════════════════
+function buildDotNav() {
+  const nav = document.getElementById('dotNav');
+  nav.innerHTML = '';
+  quizQuestions.forEach((_, i) => {
+    const d = document.createElement('div');
+    d.className = 'dot';
+    d.title = `Câu ${i+1}`;
+    d.onclick = () => { currentIdx = i; renderQuestion(); };
+    nav.appendChild(d);
+  });
+}
+function updateDots() {
+  const dots = document.querySelectorAll('.dot');
+  dots.forEach((d, i) => {
+    d.className = 'dot';
+    if (i === currentIdx) d.classList.add('active');
+    else if (checkedQuestions.has(i)) {
+      if (i < quizQuestions.length) {
+        const q = quizQuestions[i];
+        const sel = userAnswers[i];
+        if (!sel || sel.size === 0) d.classList.add('skipped');
+        else {
+          const correct = q.a.sort().join(',') === [...sel].sort().join(',');
+          d.classList.add(correct ? 'answered-c' : 'answered-w');
+        }
+      }
+    }
+  });
+}
+
+// ══════════════════════════════════════════════════════
+//  RESULTS
+// ══════════════════════════════════════════════════════
+function showResults() {
+  document.getElementById('screen-quiz').style.display = 'none';
+  document.getElementById('screen-result').style.display = 'block';
+
+  const total = quizQuestions.length;
+  const pct = total > 0 ? Math.round(correctCount / total * 100) : 0;
+  if (pct > bestScore) { bestScore = pct; localStorage.setItem('bestScore', bestScore); updateBestScore(); }
+
+  document.getElementById('scorePct').textContent = pct + '%';
+  document.getElementById('scoreRing').style.setProperty('--pct', pct + '%');
+
+  const grades = [
+    [90,'🏆 Xuất sắc!','Tuyệt vời! Bạn nắm vững kiến thức.'],
+    [75,'🎉 Giỏi!','Kết quả tốt, tiếp tục cố gắng nhé!'],
+    [60,'📚 Khá','Khá tốt! Cần ôn thêm một số phần.'],
+    [0,'💪 Cố lên!','Hãy ôn tập lại và thử sức lần nữa!']
+  ];
+  const [g, title, msg] = grades.find(([t]) => pct >= t);
+  document.getElementById('resultGrade').textContent = title;
+  document.getElementById('resultMsg').textContent = msg;
+  document.getElementById('rTotal').textContent = total;
+  document.getElementById('rCorrect').textContent = correctCount;
+  document.getElementById('rWrong').textContent = wrongCount;
+  document.getElementById('rSkip').textContent = skippedCount;
+
+  buildReview();
+}
+
+function buildReview() {
+  const list = document.getElementById('reviewList');
+  list.innerHTML = '';
+  quizQuestions.forEach((q, i) => {
+    const sel = userAnswers[i];
+    const checked = checkedQuestions.has(i);
+    const isSkipped = !sel || sel.size === 0;
+    let status = 'skip';
+    if (checked && !isSkipped) {
+      status = q.a.sort().join(',') === [...sel].sort().join(',') ? 'correct' : 'wrong';
+    }
+    const div = document.createElement('div');
+    div.className = 'review-item';
+    const letters = ['A','B','C','D'];
+    const correctText = q.a.map(l => `(${l}) ${q.o[letters.indexOf(l)]}`).join(', ');
+    const yourText = isSkipped ? 'Bỏ qua' : [...sel].map(l => `(${l}) ${q.o[letters.indexOf(l)]}`).join(', ');
+    div.innerHTML = `
+      <div class="review-header" onclick="toggleReview(this)">
+        <div class="review-status-dot status-${status}"></div>
+        <div class="review-q-text">${i+1}. ${q.q.substring(0,80)}${q.q.length>80?'…':''}</div>
+        <div class="review-expand">▼</div>
+      </div>
+      <div class="review-body">
+        <div class="review-answer"><span class="ra-icon ra-green">✓</span><span>Đáp án đúng: ${correctText}</span></div>
+        <div class="review-answer"><span class="ra-icon ${status==='correct'?'ra-green':'ra-red'}">${status==='correct'?'✓':'✗'}</span><span>Bạn chọn: ${yourText}</span></div>
+      </div>`;
+    list.appendChild(div);
+  });
+}
+
+function toggleReview(header) {
+  const body = header.nextElementSibling;
+  const isOpen = body.classList.contains('open');
+  body.classList.toggle('open', !isOpen);
+  header.querySelector('.review-expand').textContent = isOpen ? '▼' : '▲';
+}
+
+function retryWrong() {
+  if (wrongIds.size === 0) { showToast('Không có câu sai nào!'); return; }
+  quizMode = 'wrong-only';
+  document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+  backToMenu();
+  setTimeout(() => startQuiz(), 100);
+}
+
+function retryAll() {
+  document.getElementById('screen-result').style.display = 'none';
+  document.getElementById('screen-quiz').style.display = 'block';
+  currentIdx = 0;
+  userAnswers = {};
+  checkedQuestions = new Set();
+  correctCount = 0; wrongCount = 0; skippedCount = 0;
+  buildDotNav();
+  renderQuestion();
+}
+
+function backToMenu() {
+  document.getElementById('screen-result').style.display = 'none';
+  document.getElementById('screen-quiz').style.display = 'none';
+  document.getElementById('screen-menu').style.display = 'block';
+  updateStartBtn();
+  updateBestScore();
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+// ══════════════════════════════════════════════════════
+//  INIT
+// ══════════════════════════════════════════════════════
+buildMenu();
+updateStartBtn();
+</script>
+</body>
+</html>
